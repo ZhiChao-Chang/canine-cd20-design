@@ -14,8 +14,7 @@ export const reportChapters = [
   { id: 'structures', label: '候选结构', number: '10', headingId: 'structure-section' },
   { id: 'candidates', label: '候选清单', number: '11', headingId: 'candidate-section' },
   { id: 'reliability', label: '对照复核', title: '亲本对照与重复性', number: '12', headingId: 'reliability-section' },
-  { id: 'numbering-branch', label: '编号工具', title: '配套编号工具', number: '13' },
-  { id: 'evidence', label: '方法来源', title: '方法与来源', number: '14', headingId: 'methods-section' },
+  { id: 'evidence', label: '方法来源', title: '方法与来源', number: '13', headingId: 'methods-section' },
 ];
 
 export function chapterForHeading(headingId) {

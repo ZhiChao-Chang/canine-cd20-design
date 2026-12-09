@@ -1,6 +1,6 @@
 import React from 'react';
 import { RichNarrative } from '../../project-ui.jsx';
-import { chapterForHeading, chapterForId } from './report-chapters.js';
+import { chapterForHeading } from './report-chapters.js';
 import './chapter-headings.css';
 
 export function ChapterHeading({ id, title, text, titleSuffix = 'title', textSuffix = 'intro' }) {
@@ -21,13 +21,4 @@ export function ChapterHeading({ id, title, text, titleSuffix = 'title', textSuf
     {title !== name && <RichNarrative id={id + ':' + titleSuffix} value={title} className="chapter-topic" />}
     {text && <RichNarrative id={id + ':' + textSuffix} value={text} className="research-section-description" />}
   </header>;
-}
-
-export function NumberingChapterSummary() {
-  const chapter = chapterForId('numbering-branch');
-  return <summary className="chapter-branch-summary" data-chapter-id={chapter.id} data-chapter-number={chapter.number}>
-    <span className="chapter-number">第{chapter.number}章</span>
-    <span className="chapter-summary-title">{chapter.title}</span>
-    <span className="chapter-disclosure-state" aria-hidden="true"><span className="when-closed">展开 ＋</span><span className="when-open">收起 −</span></span>
-  </summary>;
 }

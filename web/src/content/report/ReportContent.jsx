@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { DataComponent, DataTable, EvidenceChart, ReportSection, RichNarrative, useProjectReport } from '../../project-ui.jsx';
-import { ChapterHeading, NumberingChapterSummary } from './ChapterHeading.jsx';
-import { chapterForId } from './report-chapters.js';
+import { ChapterHeading } from './ChapterHeading.jsx';
 import { SectionBubbleNav } from './SectionBubbleNav.jsx';
 import { StudyWorkflow } from './StudyWorkflow.jsx';
 import { CandidateWorkbench } from './CandidateWorkbench.jsx';
@@ -26,7 +25,7 @@ export function ReportContent() {
   useEffect(() => { if (appTitle === '抗体计算研究') setAppTitle(snapshot.title); }, [appTitle, snapshot.title, setAppTitle]);
   const study = snapshot.study;
   const candidates = get('candidates'), selected = get('selected'), predictions = get('predictions');
-  const inventory = get('inventory'), numbering = get('numbering')[0], robustness = get('robustness'), annotations=get('annotations');
+  const inventory = get('inventory'), robustness = get('robustness'), annotations=get('annotations');
   const [sceneKey, setSceneKey] = useState(scenes.index[0]?.key);
   const [comparisonKeys,setComparisonKeys] = useState(() => [...scenes.index.filter(x=>x.reference_id==='6VJA'&&x.route==='rfd4').slice(0,2),...scenes.index.filter(x=>x.reference_id==='6VJA'&&x.route==='boltzgen').slice(0,1)].map(x=>x.key));
   const selectedScene = scenes.index.find(x => x.key === sceneKey) || scenes.index[0];
@@ -97,11 +96,6 @@ export function ReportContent() {
 
   return <article className="report-content apple-research-report">
     <SectionBubbleNav />
-    <nav className="research-local-nav" aria-label="汇报章节">
-      <span className="research-wordmark">CANINE CD20</span>
-      <div>{['overview','study-workflow','target-anatomy','toolkit','comparison-methods','generation-verification','structures','numbering-branch'].map(id=>{const chapter=chapterForId(id);return <a key={id} href={'#'+id}>{chapter.label}</a>;})}<a href="./teaching.html">教学说明</a></div>
-    </nav>
-
     <header className="research-hero" id="overview">
       <div className="research-hero-copy">
         <RichNarrative id="hero:kicker" value="多参考CDR设计 · 计算研究" className="research-eyebrow" label="编辑报告题签" />
@@ -247,51 +241,13 @@ export function ReportContent() {
             value={`**重复性结论。** ${repeatInterpretation}\n\n已完整复核的${repeatPlot.length}条候选中，候选级同模型跨种子姿态差异中位数为${decimal(repeatWithin,1)} Å，候选级跨模型差异中位数为${decimal(repeatBetween,1)} Å；${betweenGreaterCount}/${repeatPlot.length}条的跨模型差异大于跨种子差异。4.0、4.5、5.0 Å三个接触阈值下，有${thresholdSensitive}条候选的接触支持次数发生变化。接触支持与姿态稳定性分别报告。`} />
         </ReportSection>
       </>}
-      <RichNarrative id="biological-limit" className="research-final-statement" label="编辑结论边界" value="**本轮结论：** 已完成指定批次的自主编号复现，并获得多参考条件下可追溯的设计与预测结果。在本轮四链、空MSA条件下，多个参考均显示较大的模型间姿态差异。新增分解显示，Fv整体形状差异的中位数较小，但局部CDR及部分离群预测仍有明显分歧；CD20本身的形变和叠合基准需要与相对姿态一起解释；现阶段应优先联合查看CDR局部形状、相对姿态、接触位点及重复性，再选择表达、结合与功能实验的候选。" />
+      <RichNarrative id="biological-limit" className="research-final-statement" label="编辑结论边界" value="**本轮结论：** 已获得七个参考体系下的候选设计与结构复核结果。在本轮四链、空MSA条件下，多个参考均显示较大的模型间姿态差异。新增分解显示，Fv整体形状差异的中位数较小，但局部CDR及部分离群预测仍有明显分歧；CD20本身的形变和叠合基准需要与相对姿态一起解释；现阶段应优先联合查看CDR局部形状、相对姿态、接触位点及重复性，再选择表达、结合与功能实验的候选。" />
     </section>
-
-    <details className="numbering-branch" id="numbering-branch"><NumberingChapterSummary /><p>编号为主线提供CDR位置映射；这里单独展示算法构建和参考复现结果。</p>
-    <section id="numbering" className="research-chapter numbering-chapter">
-      <Heading id="numbering-section" title="自编编号算法与验收" text="定位、对齐和编号规则由本项目实现，运行不调用现成编号模型。" />
-      <DataComponent id="numbering-proof" title="给定批次复现结果" queryId="numbering" kind="custom" displayRows={get('numbering')} sourceRows={get('numbering')}>
-        <div className="research-large-facts" data-reviewed-rows>
-          <div><strong>{numbering.effectiveRecords}</strong><span>条有效输入</span></div>
-          <div><strong>{numbering.systems}</strong><span>种编号体系</span></div>
-          <div><strong>{numbering.matchedGroups}<small> / {numbering.totalGroups}</small></strong><span>组输出与网站参考一致</span></div>
-        </div>
-      </DataComponent>
-      <div className="numbering-system-row">{['Kabat','Chothia','IMGT','Martin','AHo'].map(name => <span key={name}>{name}</span>)}</div>
-      <ReportSection id="numbering-method-summary" title="编号算法的构建方法" queryId="numbering" sourceRows={get('numbering')} showHeading={false}>
-        <RichNarrative id="numbering-method-summary:body" className="research-method-intro" label="编辑编号算法说明" value="编号标准提供位置命名约定；本项目实现的是**把新序列映射到这些标准位置的算法**。公开已编号框架提供定位参照，框架对应由动态规划求解，环区与插入标签按规则生成。没有神经网络训练阶段，也不在推理时读取本批网站答案。" />
-      </ReportSection>
-      <DataComponent id="numbering-architecture" title="自编编号算法架构" queryId="numbering" kind="custom" displayRows={get('numbering')} sourceRows={get('numbering')}>
-        <ol className="research-algorithm-grid" aria-label="编号计算的六个阶段" data-reviewed-rows>
-          <li><span>步骤1 · 输入处理</span><h3>规范化并保留索引</h3><p>读取FASTA、转大写、去掉对齐横线；未知残基保留为X，记录清理前后位置，含终止符按约定暂跳过。</p><code>read_fasta()</code></li>
-          <li><span>步骤2 · 定位参照</span><h3>读取公开编号框架</h3><p>五条公开框架包含H、κ/λ类型、框架区间和五体系标签；环区被遮蔽，不直接复制环区答案。</p><code>AnchorNumberer.__init__()</code></li>
-          <li><span>步骤3 · 区域定位</span><h3>枚举锚点与分段</h3><p>利用C、W和YYC类模式，结合可支持的区域长度，提出多套重/轻链与框架—环区边界假设。</p><code>locate()</code></li>
-          <li><span>步骤4 · 残基对应</span><h3>动态规划与候选评分</h3><p>比较匹配、缺失和插入路径并回溯；结合锚点及轻链类型支持，选择框架对应最合适的分段。</p><code>align() / framework_alignment()</code></li>
-          <li><span>步骤5 · 编号生成</span><h3>框架映射与环区规则</h3><p>沿对齐关系转移框架标签；按链型、环长和标准分别计算环区标签、中心留空及字母/小数插入位点。</p><code>number() / loop_labels()</code></li>
-          <li><span>步骤6 · 输出与核验</span><h3>附加参考频率</h3><p>按“体系＋位置＋氨基酸”读取公开计数表，输出编号、频率、状态及来源；推理结束后再与网站参考对照。</p><code>FrequencyTables.lookup()</code></li>
-        </ol>
-      </DataComponent>
-      <details className="research-disclosure"><summary>编号评分、输出含义与适用范围 <span aria-hidden="true">＋</span></summary>
-        <RichNarrative id="numbering-implementation-details" label="编辑编号实现细节" value="动态规划采用同残基+3、不同−1、未知X为0、普通缺口−5，并对端部截短单独处理。同分使用固定回溯顺序。候选选择还加入C/W锚点及κ/λ类型支持；这些是人工确定的规则分值，并未校准成正确概率。\n\n框架位置来自公开编号参考的对应关系；环区标签由本项目规则生成，因此它是一套自编实现，并未发明新的编号标准。某些罕见形式尚不支持；网站历史AHo部分输出的兼容行为也单独记录。\n\n参考频率＝该标准位置当前氨基酸计数÷参考总计数（包含gap）×100%。它描述参考数据分布，不能当作本次编号正确概率。" />
-        <a className="research-teaching-link" href="./teaching.html#task-numbering">查看九步算法教学、动态规划示例与源码说明 →</a>
-        <a className="research-teaching-link" href="https://github.com/ZhiChao-Chang/antibody-numbering" target="_blank" rel="noreferrer">抗体编号公开源码与运行说明 ↗</a>
-      </details>
-      <ReportSection id="numbering-scope" title="编号验收范围" queryId="numbering" sourceRows={get('numbering')} showHeading={false}>
-        <RichNarrative id="numbering-scope:body" className="research-caption" label="编辑编号范围说明" value={`原始${numbering.rawRecords}条记录中，${numbering.skippedRecords}条含终止符按要求暂跳过；有效输入中${numbering.numberedRecords}条可编号、${numbering.unclassifiedRecords}条未分类；比较组包含未分类对应的空输出。原批次参与过开发；另${numbering.publicSequences}条公开序列的${numbering.publicTotalGroups}组输出一致，属于小规模外部检查，尚不代表任意抗体都已验证。`} />
-      </ReportSection>
-    </section>
-
-    </details>
 
     <section id="evidence" className="research-chapter methods-chapter">
       <Heading id="methods-section" title="实验条件与数据来源" />
       <RichNarrative id="study-scope-once" className="research-caption" value="**研究范围。** 本轮为计算设计研究，使用两个CD20核心与一对VH/VL，未显式建模脂质膜、完整Fab或Fc。犬起点来自AFDB预测，装配参考人源实验复合物；犬候选的结合、亲和力与功能有待实验测定。各模型的界面分数分别解释，结构RMSD统一按对应坐标计算。"/>
-      <details className="research-disclosure"><summary>查看编号方法与验收口径 <span aria-hidden="true">＋</span></summary>
-        <RichNarrative id="numbering:methods" label="编辑编号方法" value="本项目实现框架锚点定位、动态规划对齐和区域编号转换；公开编号框架用于对齐参照，循环区与插入标签按规则计算。运行不调用ANARCI、ANARCII或在线编号服务，不需要神经网络训练。\n\n验收对照是abYsis网站给出的参考编号，并非实验测得的唯一生物学真值。原批次参与过开发，另有小规模公开序列检查；结果不代表所有新抗体均已验证。\n\n频率输出表示参考数据中某标准位置出现某种氨基酸的频率，不表示该次编号正确的概率。生成后重编号诊断与原批次复现验收分别报告。" />
-      </details>
+
       <details className="research-disclosure"><summary>查看参考检索与纳入范围 <span aria-hidden="true">＋</span></summary>
         <RichNarrative id="inventory:methods" label="编辑参考检索说明" value="对P11836关联结构及CD20全文匹配进行检索，共检查24个匹配条目，采用其中7个具有CD20核心与配对抗体空间上下文的复合物。短肽复合物、单独抗体和Fc片段另行记录，没有混入同一个完整靶点设计输入。
 

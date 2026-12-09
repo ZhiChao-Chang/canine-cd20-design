@@ -1,0 +1,139 @@
+[
+  {
+    "web_asset": "abker.webp",
+    "authors": [
+      "Gang Luo",
+      "Junkai Wang",
+      "Sizhe Zhang",
+      "Zhilin Zhu",
+      "Zhangli Lu",
+      "Min Li"
+    ],
+    "copyright": "© The Author(s) 2026. Published by Oxford University Press.",
+    "doi": "10.1093/bioinformatics/btag606",
+    "original_figure": "Figure 1",
+    "panels": "a–d",
+    "page": 2,
+    "original_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13516917.1/PMC13516917.1.pdf",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "web_asset": "human.webp",
+    "authors": [
+      "Claire Marks",
+      "Alissa M Hummer",
+      "Mark Chin",
+      "Charlotte M Deane"
+    ],
+    "copyright": "© The Author(s) 2021. Published by Oxford University Press.",
+    "doi": "10.1093/bioinformatics/btab434",
+    "original_figure": "Fig. 3.",
+    "panels": "complete figure",
+    "page": 6,
+    "original_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8760955.1/PMC8760955.1.pdf",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "web_asset": "resp.webp",
+    "authors": [
+      "Jonathan Parkinson",
+      "Ryan Hard",
+      "Wei Wang"
+    ],
+    "copyright": "© The Author(s) 2023",
+    "doi": "10.1038/s41467-023-36028-8",
+    "original_figure": "Fig. 7",
+    "panels": "complete figure",
+    "page": 9,
+    "original_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9884274.1/PMC9884274.1.pdf",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "web_asset": "pareto.webp",
+    "authors": [
+      "Emily K. Makowski",
+      "Patrick C. Kinnunen",
+      "Jie Huang",
+      "Lina Wu",
+      "Matthew D. Smith",
+      "Tiexin Wang",
+      "Alec A. Desai",
+      "Craig N. Streu",
+      "Yulei Zhang",
+      "Jennifer M. Zupancic",
+      "John S. Schardt",
+      "Jennifer J. Linderman",
+      "Peter M. Tessier"
+    ],
+    "copyright": "© The Author(s) 2022",
+    "doi": "10.1038/s41467-022-31457-3",
+    "original_figure": "Fig. 4",
+    "panels": "A–D",
+    "page": 6,
+    "original_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9249733.1/PMC9249733.1.pdf",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "web_asset": "ngml.webp",
+    "authors": [
+      "Ben Niu",
+      "Benjamin Lee",
+      "Lili Wang",
+      "Wen Chen",
+      "Jeffrey Johnson"
+    ],
+    "copyright": "© 2024 by the authors.",
+    "doi": "10.3390/antib13030074",
+    "original_figure": "Figure 5",
+    "panels": "a–c",
+    "page": 12,
+    "original_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11417914.1/PMC11417914.1.pdf",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "web_asset": "visc.webp",
+    "authors": [
+      "Georgina Bethany Armstrong",
+      "Aisling Roche",
+      "William Lewis",
+      "Zahra Rattray"
+    ],
+    "copyright": "© 2024 The Author(s). Published with license by Taylor & Francis Group, LLC.",
+    "doi": "10.1080/19420862.2024.2438172",
+    "original_figure": "Figure 7.",
+    "panels": "d–e",
+    "page": 13,
+    "original_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11790245.1/PMC11790245.1.pdf",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "web_asset": "sns.webp",
+    "authors": [
+      "Thomas Thisted",
+      "F. Donelson Smith",
+      "Arnab Mukherjee",
+      "Yuliya Kleschenko",
+      "Feng Feng",
+      "Zhi-Gang Jiang",
+      "Timothy Eitas",
+      "Kanam Malhotra",
+      "Zuzana Biesova",
+      "Adejumoke Onumajuru",
+      "Faith Finley",
+      "Anokhi Cifuentes",
+      "Guolin Zhang",
+      "Gaëlle H. Martin",
+      "Yoshiko Takeuchi",
+      "Kader Thiam",
+      "Robert D. Schreiber",
+      "Edward H. van der Horst"
+    ],
+    "copyright": "© The Author(s) 2024",
+    "doi": "10.1038/s41467-024-47256-x",
+    "original_figure": "Fig. 1",
+    "panels": "a–d",
+    "page": 3,
+    "original_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10995192.1/PMC10995192.1.pdf",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+]

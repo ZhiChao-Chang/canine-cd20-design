@@ -99,7 +99,7 @@ See [data/README.md](data/README.md). Frozen masks reproduce this completed stud
 
 ## Results website
 
-Browse [the project results](https://zhichao-chang.github.io/canine-cd20-design/), [teaching notes](https://zhichao-chang.github.io/canine-cd20-design/teaching.html), or the [6VJA viewer](https://zhichao-chang.github.io/canine-cd20-design/6vja/index.html).
+Browse [antibody numbering](https://zhichao-chang.github.io/canine-cd20-design/numbering/), [the engineering review](https://zhichao-chang.github.io/canine-cd20-design/review/), [the project results](https://zhichao-chang.github.io/canine-cd20-design/), [teaching notes](https://zhichao-chang.github.io/canine-cd20-design/teaching.html), or the [6VJA viewer](https://zhichao-chang.github.io/canine-cd20-design/6vja/index.html).
 
 The read-only React source is in `web/`, using the same frozen project dataset and molecular-viewer assets. Build it with Node22.12+:
 
@@ -109,7 +109,7 @@ python3 scripts/build_site.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8000/`. The generated `index.html` stays at the existing Pages entry point. Molecular rotation and filtering display existing results. See [web/README.md](web/README.md) for editing the content and dataset.
+Open `http://127.0.0.1:8000/`. The design report stays at the existing Pages entry point. The module navigation opens separate documents at `numbering/`, the site root, and `review/`. Molecular rotation and filtering display existing results. See [web/README.md](web/README.md) for editing the content and dataset.
 
 ## Layout
 

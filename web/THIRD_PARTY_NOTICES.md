@@ -138,3 +138,7 @@ SOFTWARE.
 ```
 
 The embedded 3Dmol.js molecular viewer is covered by [3Dmol-LICENSE.txt](3Dmol-LICENSE.txt).
+
+## Published review illustrations
+
+The seven illustrations in the engineering review reproduce the full figures or credited panels from the cited authors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The figure captions identify the original figure, displayed panels and publication. Figures were cropped to the credited panels where specified, uniformly scaled, and converted to WebP for web display. The RESP illustration is also used on the review cover. See the source ledger in `public/review/files/figure-sources.json`.

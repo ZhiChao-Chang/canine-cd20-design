@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>抗体编号 · 抗体工程</title><meta name="description" content="为单条或多条抗体 VH、VL 序列生成五种体系的残基编号。"><link rel="icon" href="data:,"><link rel="stylesheet" href="/src/modules.css"></head>
+<body><!-- module navigation -->
+<main class="module-page">
+<header class="module-hero"><p class="context">Antibody Numbering</p><h1>抗体序列编号</h1><p>从一份 FASTA 出发，为重链和轻链可变区的每个残基标注标准位置。</p><div class="module-actions"><a class="primary" href="#workbench">开始编号</a><a class="secondary" href="https://github.com/ZhiChao-Chang/antibody-numbering">源码与命令行用法 ↗</a></div></header>
+<section class="module-section" id="workbench"><h2>在线编号</h2><p>粘贴一条或多条 FASTA 序列，或载入示例。计算在浏览器内完成。<a href="https://zhichao-chang.github.io/antibody-numbering/#numbering" target="_blank" rel="noopener">在独立窗口打开 ↗</a></p>
+<iframe class="numbering-app" src="https://zhichao-chang.github.io/antibody-numbering/#numbering" title="抗体 FASTA 在线编号工作台" loading="lazy"></iframe></section>
+<section class="module-section" id="method"><h2>从序列到标准位置</h2><div class="numbering-steps"><div><h3>定位可变区</h3><p>程序保留输入与清理后序列的位置对应关系，用保守残基定位抗体重链或轻链可变区。</p></div><div><h3>对齐框架，映射环区</h3><p>将序列对齐到内置参考框架，再按 Kabat、Chothia、IMGT、Martin 和 AHo 的规则处理环长、缺口与插入位点。</p></div><div><h3>查看和下载</h3><p>逐条检查编号和 CDR 着色。CSV 包含整个批次，ZIP 将每条序列的结果分别整理。</p></div></div></section>
+<section class="module-section" id="history"><h2>首轮批次对照</h2><p>在早期冻结的 215 条输入中，31 条因包含终止符跳过。其余 184 条中，181 条完成编号，3 条未分类。按五种体系逐条对照，920 组输出与当时的参考一致，其中包括未分类记录的空输出。这批序列曾用于开发；另取的 4 条公开序列在五个体系下的 20 组输出也全部一致。</p><a class="secondary" href="../teaching.html#task-numbering">查看首轮算法与对照的教学记录 →</a></section>
+</main></body></html>
