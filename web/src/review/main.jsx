@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer} from 'recharts';
 import data from './data.json';
 import {topics, figureText, labels} from './topics.js';
+import {fields, publications} from './studies.js';
 import paper from './article.html?raw';
 import './visual.css';
 
@@ -74,13 +75,13 @@ function SourceFigure({name,onOpen}){
   const [title,caption,credit]=figureText[name];
   return <figure className="study-figure"><button type="button" className="figure-open" onClick={()=>onOpen(name)} aria-label={'放大原图：'+title}><img src={files+name+'.webp'} loading="lazy" alt={title}/><span>放大 ↗</span></button><figcaption><b>{title}</b><p>{caption}</p><a href={original(name)} target="_blank" rel="noreferrer">{credit} ↗</a><small> · CC BY 4.0</small></figcaption></figure>;
 }
-function ChartCard({topic}){
+function ChartCard({views}){
   const [viewIndex,setView]=useState(0);
   const [showData,setShowData]=useState(false);
   const [variant,setVariant]=useState('bH1-P5');
-  const view=topic.views[viewIndex];const curve=view.kind==='curve';
+  const view=views[viewIndex];const curve=view.kind==='curve';
   const rows=curve?measurements.filter(r=>r.table===view.table && ['bH1 parent',variant].includes(r.model)):metricRows(view);
-  return <section className="chart-card" aria-label="交互基准对照"><Choices options={topic.views.map(v=>v.label)} selected={viewIndex} onSelect={setView} label="比较指标"/>
+  return <section className="chart-card" aria-label="交互基准对照">{views.length>1 && <Choices options={views.map(v=>v.label)} selected={viewIndex} onSelect={setView} label="比较指标"/>}
     <h4>{view.title}</h4>
     {curve?<Curve variant={variant} onChange={setVariant}/>:<Bars view={view}/>}
     <p className="chart-note">{view.note}</p>
@@ -88,12 +89,32 @@ function ChartCard({topic}){
     {showData&&<div className="raw-data"><table><caption>{rows[0].locator}</caption><thead><tr><th>比较对象</th>{curve&&<th>pH</th>}<th>原文数值</th></tr></thead><tbody>{rows.map(r=><tr key={r.model+r.metric}><td>{labels[r.model]||r.model}</td>{curve&&<td>{r.metric.split(' ').at(-1)}</td>}<td>{r.reported}</td></tr>)}</tbody></table></div>}
   </section>;
 }
+function StudyMap({topic,onOpen}){
+  const field=fields[topic.id];
+  const [selected,choose]=useState(()=>field.studies.findIndex(study=>study.tables?.length));
+  const study=field.studies[selected];
+  const views=topic.views.filter(view=>study.tables?.includes(view.table));
+  const sources=study.refs.map(ref=>publications[ref]);
+  return <div className="study-map">
+    <header><h3>{field.title}</h3><p>{field.intro}</p></header>
+    <div className="study-options" role="group" aria-label="代表研究与方法">{field.studies.map((item,i)=>
+      <button key={item.name} type="button" aria-pressed={i===selected} aria-controls="study-evidence" onClick={()=>choose(i)}>
+        <small>{item.role}</small><strong>{item.name}</strong><span>{item.summary}</span>
+      </button>)}</div>
+    <section className={'study-evidence '+(views.length?'with-chart':'')} id="study-evidence" aria-labelledby="study-title">
+      <div className="study-result"><h4 id="study-title">{study.name}</h4><p>{study.result}</p>
+        <div className="study-links">{sources.map(({url,author})=><a key={url} target="_blank" rel="noreferrer" href={url}>{author} ↗</a>)}<a href={paperLink(topic.id)}>阅读全文 →</a></div>
+      </div>
+      {views.length>0 && <ChartCard key={study.name} views={views}/>}
+    </section>
+    {study.figures?.map(key=><div className="figure-grid single" key={key}><SourceFigure name={key} onOpen={onOpen}/></div>)}
+  </div>;
+}
+
 function Topics({topic,setTopic,onOpen}){
-  return <section className="atlas-wrap topic-block" id="topics"><div className="section-heading"><p className="section-kicker">PUBLISHED BENCHMARKS</p><h2>六个研发问题</h2></div>
+  return <section className="atlas-wrap topic-block" id="topics"><div className="section-heading"><h2>六个方向的研究进展</h2></div>
     <nav aria-label="研究方向" className="topic-tabs">{topics.map(t=><a key={t.id} href={'#'+t.id} aria-current={topic===t?'true':undefined} onClick={e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();setTopic(t.id);}}>{t.label}</a>)}</nav>
-    <div className="evidence-grid" id={'topic-'+topic.id}><div className="finding"><span className="finding-tag">{topic.context}</span><h3>{topic.question}</h3><p>{topic.finding}</p><a href={paperLink(topic.paper)}>阅读本章方法与证据 →</a></div>
-    <ChartCard key={topic.id} topic={topic}/></div>
-    <div className={'figure-grid '+(topic.figures.length===1?'single':'')}>{topic.figures.map(k=><SourceFigure key={k} name={k} onOpen={onOpen}/>)}</div>
+    <StudyMap key={topic.id} topic={topic} onOpen={onOpen}/>
   </section>;
 }
 
