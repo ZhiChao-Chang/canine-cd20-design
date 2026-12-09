@@ -7,7 +7,7 @@ npm ci
 npm run dev
 ```
 
-From the repository root, `python3 scripts/build_site.py` builds three independent pages at `index.html` (design), `numbering/index.html` and `review/index.html` while keeping `teaching.html` and `6vja/` in their existing locations. The source entries share `src/module-nav.html` and `src/modules.css`. The numbering page embeds the released browser tool. The review article is editable in `review/index.html`; its published PDF, measurements and figure assets live in `public/review/files/`. GitHub Pages serves the repository root.
+From the repository root, `python3 scripts/build_site.py` builds three independent pages at `index.html` (design), `numbering/index.html` and `review/index.html` while keeping `teaching.html` and `6vja/` in their existing locations. The source entries share `src/module-nav.html` and `src/modules.css`. The numbering page embeds the released browser tool. The interactive Review lives in `src/review/`. Topic narratives and metric selectors are in `topics.js`; `build_site.py` regenerates chart inputs from the published CSV and figure credits. The English reading view remains in `article.html`; its published PDF, measurements and figure assets live in `public/review/files/`. GitHub Pages serves the repository root.
 
 The source snapshot is `src/data.json`. `scripts/build_site.py` refreshes its query rows from `data/results/display_queries/` before building, so figures use checked-in research data. Three-dimensional scenes and sequence comparisons are in `src/content/assets/`. Larger model calculations run through the Python workflow, separately from page viewing.
 

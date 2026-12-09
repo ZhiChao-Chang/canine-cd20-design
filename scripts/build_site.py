@@ -6,6 +6,8 @@ import json
 import shutil
 import subprocess
 
+from review_data import write_review_data
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -22,6 +24,7 @@ def main():
         query['rows'] = rows
         query['source']['files'] = [{'name': str(source.relative_to(ROOT)), 'sha256': hashlib.sha256(source.read_bytes()).hexdigest()}]
     snapshot_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + '\n')
+    write_review_data(ROOT / 'web')
     for module in ('design', 'numbering', 'review'):
         if not args.skip_build:
             subprocess.run(['npm', '--prefix', str(ROOT / 'web'), 'run', 'build', '--',
