@@ -10,7 +10,8 @@ import './visual.css';
 const {measurements, figures} = data;
 const files = './files/';
 const paperLink = (id='abstract') => './?view=paper#'+id;
-const topicById = id => topics.find(topic=>topic.id===id);
+const reviewModules = [...topics, {id:'open-model', label:'OpenDDE-v2 专题'}];
+const topicById = id => reviewModules.find(topic=>topic.id===id);
 const original = key => figures[key].original_pdf+'#page='+figures[key].page;
 function metricRows(view) {
   const rows=measurements.filter(row=>row.table===view.table && row.metric===view.metric);
@@ -112,9 +113,9 @@ function StudyMap({topic,onOpen}){
 }
 
 function Topics({topic,setTopic,onOpen}){
-  return <section className="atlas-wrap topic-block" id="topics"><div className="section-heading"><h2>六个方向的研究进展</h2></div>
-    <nav aria-label="研究方向" className="topic-tabs">{topics.map(t=><a key={t.id} href={'#'+t.id} aria-current={topic===t?'true':undefined} onClick={e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();setTopic(t.id);}}>{t.label}</a>)}</nav>
-    <StudyMap key={topic.id} topic={topic} onOpen={onOpen}/>
+  return <section className="atlas-wrap topic-block" id="topics"><div className="section-heading"><h2>研究方向与专题</h2></div>
+    <nav aria-label="研究方向与专题" className="topic-tabs">{reviewModules.map(t=><a key={t.id} href={'#'+t.id} aria-current={topic===t?'true':undefined} onClick={e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();setTopic(t.id);}}>{t.label}</a>)}</nav>
+    {topic.id==='open-model' ? <OpenDDE/> : <StudyMap key={topic.id} topic={topic} onOpen={onOpen}/>}
   </section>;
 }
 
@@ -133,12 +134,26 @@ const routes=[
   '若有亲本与变体的实测 KD，可学习相对亲本的变化，再按新的亲本或靶点检验候选排名。',
   '若记录了配方、浓度或应激时间，可针对相同条件下的性质训练预测器，再用保留的抗体家族检查泛化。'
 ];
-function Landscape(){
-  const [d,changeD]=useState(0),[r,changeR]=useState(0);const item=ddeViews[d];
-  return <div className="landscape"><div className="atlas-wrap landscape-layout">
-    <section id="open-model"><p className="section-kicker">OpenDDE-v2</p><h2>同一模型的三种证据</h2><Choices options={ddeViews.map(x=>x[0])} selected={d} onSelect={changeD} label="OpenDDE 证据类型"/><div className="dde-reading"><strong>{item[1]}</strong><p>{item[2]}</p><p>{item[3]}</p><a href={item[4]} target="_blank" rel="noreferrer">技术报告 ↗</a></div></section>
-    <section id="public-data"><p className="section-kicker">PUBLIC DATA</p><h2>数据库里的一条记录是什么？</h2><Choices options={resources.map(x=>x[0])} selected={r} onSelect={changeR} label="公开数据类型"/><div className="resource-list">{resources[r][1].map(([name,n,desc,url])=><div key={name}><a href={url} target="_blank" rel="noreferrer">{name} ↗</a><strong>{n}</strong><p>{desc}</p></div>)}</div><p className="resource-route"><b>可选建模路线</b>{routes[r]}</p><a href={paperLink('tab-resources')}>查看数据资源全表 →</a></section>
-  </div></div>;
+function OpenDDE(){
+  const [selected,change]=useState(0);
+  const item=ddeViews[selected];
+  return <section id="open-model" className="study-map model-study">
+    <header><h3>OpenDDE-v2 的三种评估</h3></header>
+    <Choices options={ddeViews.map(x=>x[0])} selected={selected} onSelect={change} label="OpenDDE 证据类型"/>
+    <div className="dde-reading"><strong>{item[1]}</strong><p>{item[2]}</p><p>{item[3]}</p>
+      <a href={item[4]} target="_blank" rel="noreferrer">技术报告 ↗</a>
+    </div>
+  </section>;
+}
+function PublicData(){
+  const [r,changeR]=useState(0);
+  return <section id="public-data" className="landscape"><div className="atlas-wrap landscape-layout">
+    <header><p className="section-kicker">PUBLIC DATA</p><h2>数据库里的一条记录是什么？</h2>
+      <Choices options={resources.map(x=>x[0])} selected={r} onSelect={changeR} label="公开数据类型"/></header>
+    <div><div className="resource-list">{resources[r][1].map(([name,n,desc,url])=><div key={name}><a href={url} target="_blank" rel="noreferrer">{name} ↗</a><strong>{n}</strong><p>{desc}</p></div>)}</div>
+      <p className="resource-route"><b>可选建模路线</b>{routes[r]}</p><a className="resource-index" href={paperLink('tab-resources')}>查看数据资源全表 →</a>
+    </div>
+  </div></section>;
 }
 function FigureDialog({name,close}){
   const ref=useRef(null);
@@ -153,13 +168,13 @@ function App(){
     function follow(){
       const hash=location.hash.slice(1);
       if(paperAnchor(hash)){location.replace(paperLink(hash));return;}
-      if(!hash)setId('affinity');
+      if(!hash || hash==='topics')setId('affinity');
       if(topicById(hash)){setId(hash);document.getElementById('topics')?.scrollIntoView();}
     }
     follow();window.addEventListener('hashchange',follow);return ()=>window.removeEventListener('hashchange',follow);
   },[]);
   const select=id=>{setId(id);if(location.hash!=='#'+id)history.pushState(null,'','#'+id)};
-  return <div className="atlas"><Hero/><Topics topic={topicById(id)} setTopic={select} onOpen={showImage}/><Landscape/><footer className="atlas-wrap atlas-footer"><div><h2>全文与数据</h2><p>51 项参考资料 · 修订于 2026 年 12 月 9 日</p></div><div><a href={paperLink()}>英文网页版 →</a><a href={files+'antibody_engineering.pdf'}>完整 PDF ↗</a><a href={files+'benchmark_data.csv'} download>基准数据 CSV ↓</a></div></footer><FigureDialog name={image} close={()=>showImage(null)}/></div>;
+  return <div className="atlas"><Hero/><Topics topic={topicById(id)} setTopic={select} onOpen={showImage}/><PublicData/><footer className="atlas-wrap atlas-footer"><div><h2>全文与数据</h2><p>51 项参考资料 · 修订于 2026 年 12 月 9 日</p></div><div><a href={paperLink()}>英文网页版 →</a><a href={files+'antibody_engineering.pdf'}>完整 PDF ↗</a><a href={files+'benchmark_data.csv'} download>基准数据 CSV ↓</a></div></footer><FigureDialog name={image} close={()=>showImage(null)}/></div>;
 }
 const hash=location.hash.slice(1);
 const legacy=paperAnchor(hash);
