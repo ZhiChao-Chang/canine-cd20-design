@@ -23,6 +23,12 @@ function paperAnchor(hash) {
   return hash && !topicById(hash) && !['topics','public-data','open-model'].includes(hash) && paper.includes('id="'+hash+'"');
 }
 
+// Review copy uses paired asterisks for editorial emphasis; all content stays plain React text.
+function Emphasis({text}) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part,index)=>
+    part.startsWith('**') ? <strong key={index}>{part.slice(2,-2)}</strong> : part);
+}
+
 function Choices({options, selected, onSelect, label}) {
   return <div className="choices" role="group" aria-label={label}>{options.map((name,index)=>
     <button type="button" key={name} aria-pressed={selected===index} onClick={()=>onSelect(index)}>{name}</button>)}</div>;
@@ -32,7 +38,7 @@ function Hero() {
   return <header className="atlas-hero"><div className="atlas-wrap hero-layout">
     <div className="hero-intro"><p className="section-kicker">ANTIBODY ENGINEERING REVIEW</p>
       <h1>抗体工程<br/>研究综述</h1><p className="hero-description">从序列预测到实验验证，比较六个研发方向的模型表现、分子结构与测量结果。</p>
-      <div className="hero-links"><a className="atlas-primary" href="#topics">探索六个方向 <span aria-hidden="true">↓</span></a><a href={paperLink()}>阅读英文全文 <span aria-hidden="true">→</span></a></div>
+      <div className="hero-links"><a className="atlas-primary" href="#topics">探索六个方向 <span aria-hidden="true">↓</span></a><a href={paperLink()}>阅读英文全文 <span aria-hidden="true">→</span></a><a href={files+'antibody_engineering.pdf'}>报告 PDF ↗</a></div>
     </div>
     <figure className="hero-structure"><div className="specimen-top"><span>VISTA × SNS-101</span><Choices options={['复合物','结合界面']} selected={panel} onSelect={setPanel} label="切换晶体结构视图"/></div>
       <div className="specimen-stage"><img key={panel} src={files+(panel?'vista-interface.webp':'vista-complex.webp')} alt={panel?'VISTA 与 SNS-101 的局部接触界面':'绿色 VISTA 与 SNS-101 Fab 实验复合物，红色为结合足迹'}/></div>
@@ -99,14 +105,14 @@ function StudyMap({topic,onOpen}){
   return <div className="study-map">
     <header><h3>{field.title}</h3></header>
     <div className="field-facts"><section><h4>研究背景</h4><p>{field.intro}</p></section>
-      <section><h4>数据与测量对象</h4><p>{field.dataSummary}</p><div className="study-links">{field.dataRefs.map(k=><a key={k} href={publications[k].url} target="_blank" rel="noreferrer">{publications[k].author} ↗</a>)}</div></section></div>
+      <section><h4>数据与测量对象</h4><p><Emphasis text={field.dataSummary}/></p><div className="study-links">{field.dataRefs.map(k=><a key={k} href={publications[k].url} target="_blank" rel="noreferrer">{publications[k].author} ↗</a>)}</div></section></div>
     <h4 className="field-methods">模型与实验方法</h4>
     <div className="study-options" role="group" aria-label="代表研究与方法">{field.studies.map((item,i)=>
       <button key={item.name} type="button" aria-pressed={i===selected} aria-controls="study-evidence" onClick={()=>choose(i)}>
-        <small>{item.role}</small><strong>{item.name}</strong><span>{item.summary}</span>
+        <small>{item.role}</small><strong>{item.name}</strong><span><Emphasis text={item.summary}/></span>
       </button>)}</div>
     <section className={'study-evidence '+(views.length?'with-chart':'')} id="study-evidence" aria-labelledby="study-title">
-      <div className="study-result"><p className="evidence-label">性能与实验结果</p><h4 id="study-title">{study.name}</h4><p>{study.result}</p>
+      <div className="study-result"><p className="evidence-label">性能与实验结果</p><h4 id="study-title">{study.name}</h4><p><Emphasis text={study.result}/></p>
         <div className="study-links">{sources.map(({url,author})=><a key={url} target="_blank" rel="noreferrer" href={url}>{author} ↗</a>)}<a href={paperLink(topic.id)}>阅读全文 →</a></div>
       </div>
       {views.length>0 && <ChartCard key={study.name} views={views}/>}
