@@ -97,13 +97,16 @@ function StudyMap({topic,onOpen}){
   const views=topic.views.filter(view=>study.tables?.includes(view.table));
   const sources=study.refs.map(ref=>publications[ref]);
   return <div className="study-map">
-    <header><h3>{field.title}</h3><p>{field.intro}</p></header>
+    <header><h3>{field.title}</h3></header>
+    <div className="field-facts"><section><h4>研究背景</h4><p>{field.intro}</p></section>
+      <section><h4>数据与测量对象</h4><p>{field.dataSummary}</p><div className="study-links">{field.dataRefs.map(k=><a key={k} href={publications[k].url} target="_blank" rel="noreferrer">{publications[k].author} ↗</a>)}</div></section></div>
+    <h4 className="field-methods">模型与实验方法</h4>
     <div className="study-options" role="group" aria-label="代表研究与方法">{field.studies.map((item,i)=>
       <button key={item.name} type="button" aria-pressed={i===selected} aria-controls="study-evidence" onClick={()=>choose(i)}>
         <small>{item.role}</small><strong>{item.name}</strong><span>{item.summary}</span>
       </button>)}</div>
     <section className={'study-evidence '+(views.length?'with-chart':'')} id="study-evidence" aria-labelledby="study-title">
-      <div className="study-result"><h4 id="study-title">{study.name}</h4><p>{study.result}</p>
+      <div className="study-result"><p className="evidence-label">性能与实验结果</p><h4 id="study-title">{study.name}</h4><p>{study.result}</p>
         <div className="study-links">{sources.map(({url,author})=><a key={url} target="_blank" rel="noreferrer" href={url}>{author} ↗</a>)}<a href={paperLink(topic.id)}>阅读全文 →</a></div>
       </div>
       {views.length>0 && <ChartCard key={study.name} views={views}/>}
@@ -143,6 +146,7 @@ function OpenDDE(){
     <div className="dde-reading"><strong>{item[1]}</strong><p>{item[2]}</p><p>{item[3]}</p>
       <a href={item[4]} target="_blank" rel="noreferrer">技术报告 ↗</a>
     </div>
+  <p className="chart-note">从头生成研究另见 <a href="https://doi.org/10.1038/s41586-025-09721-5">RFdiffusion · Nature</a> 与 <a href="https://doi.org/10.1038/s41587-026-03187-0">Germinal · Nature Biotechnology</a>。这两项研究报告的是新设计的实测结合，和已知亲本的成熟倍数使用不同分母。</p>
   </section>;
 }
 function PublicData(){
@@ -174,7 +178,7 @@ function App(){
     follow();window.addEventListener('hashchange',follow);return ()=>window.removeEventListener('hashchange',follow);
   },[]);
   const select=id=>{setId(id);if(location.hash!=='#'+id)history.pushState(null,'','#'+id)};
-  return <div className="atlas"><Hero/><Topics topic={topicById(id)} setTopic={select} onOpen={showImage}/><PublicData/><footer className="atlas-wrap atlas-footer"><div><h2>全文与数据</h2><p>51 项参考资料 · 修订于 2026 年 12 月 9 日</p></div><div><a href={paperLink()}>英文网页版 →</a><a href={files+'antibody_engineering.pdf'}>完整 PDF ↗</a><a href={files+'benchmark_data.csv'} download>基准数据 CSV ↓</a></div></footer><FigureDialog name={image} close={()=>showImage(null)}/></div>;
+  return <div className="atlas"><Hero/><Topics topic={topicById(id)} setTopic={select} onOpen={showImage}/><PublicData/><footer className="atlas-wrap atlas-footer"><div><h2>全文与数据</h2><p>66 项参考资料 · 修订于 2026 年 12 月 10 日</p></div><div><a href={paperLink()}>英文网页版 →</a><a href={files+'antibody_engineering.pdf'}>完整 PDF ↗</a><a href={files+'benchmark_data.csv'} download>基准数据 CSV ↓</a><a href={files+'literature_search.json'} download>检索记录 ↓</a></div></footer><FigureDialog name={image} close={()=>showImage(null)}/></div>;
 }
 const hash=location.hash.slice(1);
 const legacy=paperAnchor(hash);
